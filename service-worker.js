@@ -1,12 +1,18 @@
 const CACHE_PREFIX = 'myby-static-';
-const CACHE_VERSION = '2026-12-07-3';
+const CACHE_VERSION = '2026-12-07-4';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const STATIC_ASSETS = [
   '/icon/logo.png',
   '/icon/logo-192.png',
   '/icon/logo-512.png',
   '/icon/favicon.png',
-  '/assets/touline-hero.webp'
+  '/assets/touline-hero.webp',
+  '/assets/category-grocery.svg',
+  '/assets/category-clothing.svg',
+  '/assets/category-home.svg',
+  '/assets/category-books.svg',
+  '/assets/category-events.svg',
+  '/assets/category-community.svg'
 ];
 
 self.addEventListener('install', event => {
