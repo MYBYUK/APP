@@ -59,8 +59,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--muted);f
 <script>
 if ('serviceWorker' in navigator) {
   let refreshing = false;
+  const hadController = Boolean(navigator.serviceWorker.controller);
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!refreshing) { refreshing = true; window.location.reload(); }
+    if (hadController && !refreshing) { refreshing = true; window.location.reload(); }
   });
   window.addEventListener('load', async () => {
     try {
