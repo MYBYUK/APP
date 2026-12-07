@@ -1,11 +1,12 @@
 const CACHE_PREFIX = 'myby-static-';
-const CACHE_VERSION = '2026-12-07-1';
+const CACHE_VERSION = '2026-12-07-2';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const STATIC_ASSETS = [
   '/icon/logo.png',
   '/icon/logo-192.png',
   '/icon/logo-512.png',
-  '/icon/favicon.png'
+  '/icon/favicon.png',
+  '/assets/touline-hero.webp'
 ];
 
 self.addEventListener('install', event => {
@@ -35,18 +36,16 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   // Navigation and HTML are network-first with no browser HTTP cache.
-  // This prevents an old page from masking a newly published section.
   if (request.mode === 'navigate' || request.destination === 'document') {
     event.respondWith(fetch(new Request(request, { cache: 'no-store' })).catch(() =>
-      new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>MYBY</title><body style="font-family:system-ui;text-align:center;padding:3rem;background:#111;color:#fff"><h1>لا يوجد اتصال بالإنترنت</h1><p>تحقق من اتصالك ثم أعد فتح MYBY.</p></body></html>', {
+      new Response('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>MYBY</title><body style="font-family:system-ui;text-align:center;padding:3rem;background:#211c13;color:#fff"><h1>لا يوجد اتصال بالإنترنت</h1><p>تحقق من اتصالك ثم أعد فتح MYBY.</p></body></html>', {
         headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
       })
     ));
     return;
   }
 
-  // Only explicitly listed, versioned brand assets are cached. HTML, section data,
-  // manifests and API responses are deliberately never stored by this worker.
+  // Only the versioned brand assets and official MYBY ambassador image are cached.
   if (STATIC_ASSETS.includes(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
