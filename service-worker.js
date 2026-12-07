@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'myby-static-';
-const CACHE_VERSION = '2026-12-07-2';
+const CACHE_VERSION = '2026-12-07-3';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const STATIC_ASSETS = [
   '/icon/logo.png',
